@@ -1,0 +1,61 @@
+import{E as e,M as t,N as n,T as r,_ as i,a,d as o,f as s,g as c,h as l,m as u,o as d,p as f,r as p,u as m}from"./shared-webgl-QqCu54BE.js";import{t as h}from"./shared-rng-DXkpB5W3.js";import{n as g}from"./shared-generators-GfnjwzXr.js";import{t as _}from"./shared-kingfisher-ig0wDBLZ.js";import{t as v}from"./shared-cards-DWtxdiB3.js";import{b as y}from"./shared-banks-drift-D9syF8Yw.js";import{$ as b}from"../ensulo.js";import{S as x}from"./shared-constants-B-gtvnqR.js";var S={name:`bird-kingfisher-hovering`,scene:`day`,width:13.76,height:14.72,unit:16,layers:[[`#1D2022`,.9,1],[`#1D2022`,1,1],[`#F7F7F5`,1,2],[`#1D2022`,1,4],[`#F7F7F5`,1,3]],rings:`ARIPlAIRKAkUCxAZIhsgDw4hGhMOEgsCEQoLCA0GDwwLABEcKSgzAQQfKhoaf1YdJwEJcHE0MT4zPB0gFA80LUZBNDkJAQaGAb0BHiMuBhAuHSgzCgEEVRNWJxAUVygBBHxFJAoZKD0dAQMaLUJrJ3ABElukARQIKBIkFhIMIBwQEA4QHCIPERMBEQsTBxMFDw0VAEcnMyEBDJIBOgUGBQIHAQMDAQUCAwQFCAMGBAQCAggBDDIgAwYHBAcDAQEBBwADBAUIAQgCAgIECAEMHiQDBgcEBwMBAQEHAAMEBQgBCAICAgQI`},C={kingfisherLength:.6,reflection:{length:1.8,beam:.7,leastPx:1.5,lift:.01,mostAhead:4,slivers:[{drop:.06,width:.92,shift:0,px:3,opacity:.42},{drop:.12,width:.7,shift:.1,px:2.5,opacity:.32},{drop:.18,width:.48,shift:-.08,px:2,opacity:.22},{drop:.24,width:.26,shift:.06,px:2,opacity:.14}]},kingfisherMotifHeight:.55,kingfisherPerchedHeight:.36,kingfisherMin:{ofHeight:.028,ofWidth:.042,minPx:14,spreadMax:2.5},wakeHalfAngleDeg:19.5,wakeLength:5.5,wakePoints:14,wakeRadiusPx:1.6,wakeOpacity:.3,wakeLift:.03,sprayDroplets:14,spraySpeed:[1.2,2.6],sprayUp:[1.6,3.2],sprayGravity:6,sprayLife:1,sprayRadiusPx:[.9,2.2]},w={perch:y.anchors.landing?.[`dock:home`]??y.anchors.landing?.[`perch:kingfisher`]??null,portrait:y.anchors.landing?.[`dock:approach`]??null};function T(e){let{perch:t,portrait:n}=w;if(e.beat!==`landing`||t===null)return null;let r=e.channels.boat?.position??t;return{position:t,headingDeg:(Math.atan2(t[0]-r[0],-(t[2]-r[2]))*180/Math.PI%360+360)%360,wing:0,perched:!0,...n===null?{}:{portraitPosition:n}}}function E(e,t){return{color:e,role:t}}function D(e){let t=C.kingfisherLength,n=(n,r,i,a)=>({id:`kingfisher-${n}`,shape:{gen:`kingfisher`,params:{length:t,pose:r,facing:`left`},seed:e,part:i},fill:a,transform:{position:[0,0,0],rotationY:0,scale:[1,1]},material:`silhouette`,castShadow:!1,receiveShadow:!1}),r=E(b.tehom,`kingfisherDark`),i=E(b.nileMist,`kingfisherLight`),a=E(b.mountElgon,`kingfisherWing`);return[...v(S,{id:`kingfisher-hover`,position:[0,-C.kingfisherMotifHeight/2,0],height:C.kingfisherMotifHeight,flip:!0}).map(e=>({card:e,part:`hover`,placed:!0})),{card:n(`perched-body`,`perched`,`body`,r),part:`perched`},{card:n(`perched-belly`,`perched`,`belly`,i),part:`perched`},{card:n(`perched-wing`,`perched`,`wing`,a),part:`perched`}]}var O=class{constructor(u){x(this,`opaque`,void 0),x(this,`translucent`,[]),x(this,`effects`,void 0),x(this,`seed`,void 0),x(this,`paper`,void 0),x(this,`fills`,void 0),x(this,`table`,void 0),x(this,`bird`,void 0),x(this,`points`,void 0),x(this,`slivers`,void 0),x(this,`waterPlane`,{value:new n(0,1,0,-1e6)}),x(this,`matrix`,new r),x(this,`right`,new t),x(this,`up`,new t),x(this,`back`,new t),x(this,`eye`,new t),x(this,`probe`,new t),x(this,`share`,1),g({kingfisher:_}),this.seed=u.seed;let m=D(u.seed),h=m.map(e=>e.card);this.table=new c(h.map(e=>i(e,0,!1))),this.fills=new p(h),this.paper=l({...u.paper,cardTable:this.table.texture,fills:this.fills.ramp(null),fillRows:this.fills.rows});let v={hover:[],perched:[]};m.forEach((e,t)=>{v[e.part].push(d(e.card,t,e.placed!==!0).placed)});let y=t=>{let n=a(v[t]),r=new e(n,this.paper);return r.frustumCulled=!1,r.matrixAutoUpdate=!1,r.visible=!1,r.name=`ensulo-kingfisher-${t}`,r};this.bird={hover:y(`hover`),perched:y(`perched`)},this.opaque=Object.values(this.bird),this.points=new o(2*C.wakePoints+4*C.sprayDroplets,s(f(u.sprites,this.waterPlane),0)),this.points.mesh.name=`ensulo-wake-spray`,this.points.mesh.renderOrder=10,this.slivers=new o(C.reflection.slivers.length,s(f(u.sprites,this.waterPlane),0)),this.slivers.mesh.name=`ensulo-boat-reflection`,this.slivers.mesh.renderOrder=9,this.effects=[this.points.mesh,this.slivers.mesh]}writeBoatReflection(e,t,n,r,i){this.slivers.begin();let a=e.channels.boat;if(r&&a!==null&&(a.submerged??0)<1){t.matrixWorld.extractBasis(this.right,this.up,this.back),this.eye.setFromMatrixPosition(t.matrixWorld);let r=C.reflection,[o,,s]=a.position,c=-((o-this.eye.x)*this.back.x+(n-this.eye.y)*this.back.y+(s-this.eye.z)*this.back.z);if(c>.1){let l=c*2*Math.tan(t.fov*Math.PI/360)/e.viewport.height,u=(a.headingDeg+a.spinDeg)*Math.PI/180,d=Math.sin(u),f=-Math.cos(u),p=Math.abs(d*this.right.x+f*this.right.z),h=Math.abs(-f*this.right.x+d*this.right.z),g=.5*(r.length*p+r.beam*h),_=2*g/l,v=this.eye.x-o,y=this.eye.z-s,b=Math.hypot(v,y)||1;v/=b,y/=b;let x=r=>(this.probe.set(o+v*r,n,s+y*r).project(t),(.5-.5*this.probe.y)*e.viewport.height),S=x(0),C=e=>{let t=0,n=r.mostAhead;if(x(n)-S<=e)return n;for(let r=0;r<14;r++){let r=.5*(t+n);x(r)-S<e?t=r:n=r}return .5*(t+n)};for(let e of r.slivers){let t=C(e.drop*_),c=.5*Math.max(r.leastPx,e.px)*l,u=e.width*g,d=e.shift*g,f=[o+v*t+this.right.x*d,n+c+r.lift,s+y*t+this.right.z*d];this.slivers.push(f,[u,m.disc,c/u,0],[i[0],i[1],i[2],e.opacity*(1-(a.submerged??0))],[0,0,0,0])}}}this.slivers.end()}setParticleShare(e){this.share=Math.min(1,Math.max(0,e))}setLooks(e,t,n){this.paper.uniforms.uFillRamp.value=this.fills.ramp(e),this.paper.uniforms.uFillRampTo.value=this.fills.ramp(t),this.paper.uniforms.uLookWeight.value=n}update(e,t,n){t.matrixWorld.extractBasis(this.right,this.up,this.back),this.eye.setFromMatrixPosition(t.matrixWorld),u(t.matrixWorldInverse,n,this.waterPlane.value),this.placeBird(e,t),this.points.begin(),this.writeWake(e,n),this.writeSpray(e),this.points.end()}jobs(){return[{name:`kingfisher`,object:this.bird.hover,material:this.paper},{name:`wake`,object:this.points.mesh,material:this.points.mesh.material},{name:`boat reflection`,object:this.slivers.mesh,material:this.slivers.mesh.material}]}get bytes(){let e=this.table.records.length*4*16;e+=this.fills.all.length*this.fills.rows*256*4;for(let t of this.opaque)for(let n of Object.values(t.geometry.attributes))e+=n.array.byteLength;return e}dispose(){for(let e of this.opaque)e.geometry.dispose(),e.removeFromParent();this.paper.dispose(),this.table.dispose(),this.fills.dispose(),this.points.dispose(),this.points.mesh.material.dispose(),this.points.mesh.removeFromParent(),this.slivers.dispose(),this.slivers.mesh.material.dispose(),this.slivers.mesh.removeFromParent()}placeBird(e,t){let n=e.channels.kingfisher??T(e);for(let e of this.opaque)e.visible=!1;if(n===null)return;let r=(e.viewport.aspectClass===`portrait`?n.portraitPosition:void 0)??n.position,{width:i,height:a}=e.viewport,o=C.kingfisherMin,s=Math.max(o.minPx,Math.min(o.ofHeight*a,o.ofWidth*i)),c=-((r[0]-this.eye.x)*this.back.x)-(r[1]-this.eye.y)*this.back.y-(r[2]-this.eye.z)*this.back.z,l=.5*a/Math.tan(t.fov*Math.PI/360),u=n.perched?C.kingfisherPerchedHeight:C.kingfisherMotifHeight,d=c>.001?u*l/c:s,f=Math.max(1,s/d),p=[r[0],r[1],r[2]],m=e.channels.boat;if(f>1&&m!==null&&e.beat!==`landing`&&!n.perched){let e=Math.min(f,o.spreadMax)-1,t=[r[0]-m.position[0],r[1]-m.position[1],r[2]-m.position[2]],n=t[0]*this.right.x+t[1]*this.right.y+t[2]*this.right.z,i=t[0]*this.up.x+t[1]*this.up.y+t[2]*this.up.z;p[0]+=e*(n*this.right.x+i*this.up.x),p[1]+=e*(n*this.right.y+i*this.up.y),p[2]+=e*(n*this.right.z+i*this.up.z)}let h=n.perched?this.bird.perched:this.bird.hover,g=n.headingDeg*Math.PI/180,_=Math.sin(g)*this.right.x-Math.cos(g)*this.right.z>0?-f:f,v=this.right,y=this.up;this.matrix.set(v.x*_,y.x*f,this.back.x,p[0],v.y*_,y.y*f,this.back.y,p[1],v.z*_,y.z*f,this.back.z,p[2],0,0,0,1),h.matrix.copy(this.matrix),h.matrixWorld.copy(this.matrix),h.visible=!0}writeWake(e,t){let n=e.channels.boat,r=n?.wake??0;if(n===null||r<=0||(n.submerged??0)>=1)return;let i=(n.headingDeg+n.spinDeg)*Math.PI/180,a=Math.sin(i),o=-Math.cos(i),s=C.wakeHalfAngleDeg*Math.PI/180,c=n.position[0]-a*.9,l=n.position[2]-o*.9,u=[1,1,1];for(let e of[-1,1]){let n=e*s,i=-(a*Math.cos(n)-o*Math.sin(n)),d=-(o*Math.cos(n)+a*Math.sin(n));for(let e=1;e<=C.wakePoints;e++){let n=e/C.wakePoints,a=n*C.wakeLength,o=[c+i*a,t+C.wakeLift,l+d*a];this.points.push(o,[C.wakeRadiusPx,m.point,.6,0],[u[0],u[1],u[2],C.wakeOpacity*r*(1-n)*(1-n)],[0,0,0,0])}}}writeSpray(e){let t=e.channels.steer?.hits??[],n=Math.max(1,Math.round(C.sprayDroplets*this.share));for(let e of t){let t=e.age;if(t<0||t>=C.sprayLife)continue;let r=h(this.seed,`spray`,e.rock),i=1-t/C.sprayLife;for(let a=0;a<n;a++){let n=r.angle(),a=r.range(C.spraySpeed[0],C.spraySpeed[1]),o=r.range(C.sprayUp[0],C.sprayUp[1]),s=r.range(C.sprayRadiusPx[0],C.sprayRadiusPx[1]),c=e.at[1]+o*t-.5*C.sprayGravity*t*t;c<e.at[1]-.05||this.points.push([e.at[0]+Math.cos(n)*a*t,c,e.at[2]+Math.sin(n)*a*t],[s,m.point,.6,0],[1,1,1,.85*i],[0,0,0,0])}}}},k=`const float RELEASE_LINE_HALF_PX = 0.5;
+float releaseLines(vec2 river, float dashNoise) {
+float spacing = uLines.z;
+float perPixel = max(length(vec2(dFdx(river.y), dFdy(river.y))), 1e-6);
+float fade = 1.0 - smoothstep(LINE_FADE_START, LINE_FADE_END, perPixel / spacing);
+float pixels = abs((fract(river.y / spacing + 0.5) - 0.5) * spacing) / perPixel;
+float line = 1.0 - smoothstep(RELEASE_LINE_HALF_PX - 0.5, RELEASE_LINE_HALF_PX + 0.5, pixels);
+float dash = smoothstep(LINE_DASH_THRESHOLD - LINE_DASH_SOFTNESS,
+LINE_DASH_THRESHOLD + LINE_DASH_SOFTNESS, dashNoise);
+return line * dash * fade;
+}
+`,A=`const float ITANDA_PILLOW_GAP = 0.3;
+const float ITANDA_PILLOW_SPACING = 0.28;
+const float ITANDA_PILLOW_WIDTH = 0.08;
+const float ITANDA_PILLOW_HALF_COS = 0.342;
+const float ITANDA_PILLOW_INNER = 0.8;
+const float ITANDA_PILLOW_PX = 5.0;
+const float ITANDA_PILLOW_OUTER = 0.08;
+const float ITANDA_CRESCENT_GAP = 0.25;
+const float ITANDA_CRESCENT_STRETCH = 1.35;
+const float ITANDA_CRESCENT_WIDTH = 0.07;
+const float ITANDA_CRESCENT_HALF_COS = 0.5;
+const float ITANDA_CRESCENT_OPACITY = 0.3;
+const int ITANDA_SPRAY_DOTS = 8;
+const vec2 ITANDA_SPRAY_RADIUS_PX = vec2(1.0, 1.5);
+const vec2 ITANDA_SPRAY_DISTANCE = vec2(1.45, 2.0);
+const float ITANDA_SPRAY_HALF_SPAN = 1.2;
+const float ITANDA_SPRAY_OPACITY = 0.15;
+float itandaHash(vec2 p) {
+return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+float itandaStrips(vec2 q, float radius, float aa, float px, vec2 seed) {
+float dist = length(q);
+float facing = -q.x / max(dist, 1e-4);
+float upstream = smoothstep(ITANDA_PILLOW_HALF_COS, ITANDA_PILLOW_HALF_COS + 0.17, facing);
+float innerHalf = max(ITANDA_PILLOW_WIDTH, ITANDA_PILLOW_PX * uBufferScale.z * px) * 0.5;
+float inner = strip(dist - radius * (1.0 + ITANDA_PILLOW_GAP) - innerHalf, innerHalf, aa);
+float outer = max(
+strip(dist - radius * (1.0 + ITANDA_PILLOW_GAP + ITANDA_PILLOW_SPACING), ITANDA_PILLOW_WIDTH * 0.5, aa),
+strip(dist - radius * (1.0 + ITANDA_PILLOW_GAP + 2.0 * ITANDA_PILLOW_SPACING), ITANDA_PILLOW_WIDTH * 0.4, aa));
+float pillow = upstream * max(inner * ITANDA_PILLOW_INNER, outer * ITANDA_PILLOW_OUTER);
+float behind = -facing;
+float stretched = length(vec2(q.x / ITANDA_CRESCENT_STRETCH, q.y));
+float taper = smoothstep(ITANDA_CRESCENT_HALF_COS, 1.0, behind);
+float crescent = strip(stretched - radius * (1.0 + ITANDA_CRESCENT_GAP),
+ITANDA_CRESCENT_WIDTH * 0.5 * taper, aa) * step(0.0, behind);
+crescent *= ITANDA_CRESCENT_OPACITY * smoothstep(0.0, 0.15, taper);
+float spray = 0.0;
+for (int k = 0; k < ITANDA_SPRAY_DOTS; k++) {
+float a = itandaHash(seed + vec2(float(k) * 1.37, 0.71));
+float b = itandaHash(seed + vec2(0.29, float(k) * 2.11));
+float angle = (a * 2.0 - 1.0) * ITANDA_SPRAY_HALF_SPAN;
+float reach = radius * mix(ITANDA_SPRAY_DISTANCE.x, ITANDA_SPRAY_DISTANCE.y, b);
+vec2 at = vec2(-cos(angle), sin(angle)) * reach;
+float r = mix(ITANDA_SPRAY_RADIUS_PX.x, ITANDA_SPRAY_RADIUS_PX.y, fract(a * 7.0 + b)) * px;
+spray = max(spray, 1.0 - smoothstep(r - aa, r + aa, length(q - at)));
+}
+spray *= ITANDA_SPRAY_OPACITY;
+return max(max(pillow, crescent), spray);
+}
+`;export{A as ITANDA_FOAM_GLSL,O as JourneyActors,k as RELEASE_LINES_GLSL};
