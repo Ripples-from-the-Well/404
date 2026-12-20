@@ -10,9 +10,9 @@ integrity hash of that file, and the browser loads the rest of `dist/` from besi
 
 A tag is never moved or reused, so a version always serves the same bytes.
 
-This commit is v0.9.19:
+This commit is v0.9.20:
 
-    https://cdn.jsdelivr.net/gh/Ripples-from-the-Well/404@v0.9.19/dist/ensulo.js
-    integrity sha384-YSW6b9Y8mmP1iqz9lAT+sYOVCQz4xIVdg0cqGL0jSXYPwKPeoEEXd/rKAE+IkHMS
+    https://cdn.jsdelivr.net/gh/Ripples-from-the-Well/404@v0.9.20/dist/ensulo.js
+    integrity sha384-qGzkndYYOTSlfsxT2Nd+UPnHC1YJiM+4ZlzVGAW5+FlAkUijNnUJHiYAc/Wr5Fvi
 
 Third-party material and its licences: `THIRD-PARTY-NOTICES.txt`.
