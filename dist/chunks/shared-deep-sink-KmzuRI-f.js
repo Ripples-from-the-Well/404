@@ -1,0 +1,1 @@
+import{G as e}from"../ensulo.js";var t={underM:.6,hangM:3.4,sunkS:4.2,riseS:2.5,surfaceS:7.4,light:[6.9,8]};function n(n){let r=t,i=e(`outCubic`,n/r.sunkS),a=e(`inCubic`,(n-r.riseS)/(r.surfaceS-r.riseS));return(r.underM+(r.hangM-r.underM)*i)*(1-a)}function r(n){let[r,i]=t.light;return e(`inOutSine`,(n-r)/(i-r))}export{r as n,n as r,t};
